@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetSail Writing Course: Lesson 3 Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for UI, Playfair Display for Poetry -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fcfaf2',
+                            100: '#f3ebd4',
+                            500: '#b8923a', // Gold motif for Byzantium
+                            600: '#92732a',
+                            700: '#6d541b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Printable stylesheet overrides */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            input, textarea {
+                border: 1px solid #94a3b8 !important;
+                background: transparent !important;
+                color: black !important;
+                resize: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#faf9f5] text-slate-800 font-sans min-h-screen flex flex-col transition-colors duration-200 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- TOP HEADER (No-Print) -->
+    <header class="no-print sticky top-0 z-30 bg-white/95 border-b border-slate-200 shadow-sm dark:bg-slate-800/95 dark:border-slate-700 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 text-white p-2.5 rounded-lg flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-crown text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">SetSail Writing Course</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Lesson 3: Art, Transcendence & Modernism</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 text-slate-500 hover:text-brand-500 dark:text-slate-400 dark:hover:text-brand-100 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Toggle Dark/Light Mode">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <!-- Export to HTML/Printer -->
+                <button onclick="window.print()" class="flex items-center space-x-2 bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Export Worksheet / PDF</span>
+                </button>
+                <!-- Reset Data -->
+                <button onclick="resetData()" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition" title="Reset All Responses">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS (No-Print) -->
+    <div class="no-print sticky top-16 z-20 bg-slate-100/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-700 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 py-2">
+                <button id="tab-tpcastt-btn" onclick="switchTab('tpcastt')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-white text-brand-600 shadow-sm dark:bg-slate-700 dark:text-white">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>TPCASTT Organizer</span>
+                </button>
+                <button id="tab-p1-btn" onclick="switchTab('p1')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold transition text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Practice 1: Thesis Builder</span>
+                </button>
+                <button id="tab-p2-btn" onclick="switchTab('p2')" class="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold transition text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Practice 2: Paragraph Workshop</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- AUTO SAVE TOAST (No-Print) -->
+        <div id="save-indicator" class="no-print fixed bottom-4 right-4 bg-emerald-600 text-white px-4 py-2.5 rounded-lg shadow-lg text-xs font-semibold flex items-center space-x-2 transform translate-y-20 opacity-0 transition duration-300 pointer-events-none z-50">
+            <i class="fa-solid fa-circle-check animate-pulse"></i>
+            <span>All responses auto-saved locally!</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 print-container">
+            
+            <!-- LEFT PANEL: YEATS' POEM (Sticky Reader) - 5 cols -->
+            <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-32 lg:h-[calc(100vh-10rem)] lg:overflow-y-auto pr-2 no-print">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-4 mb-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest font-bold text-brand-500">William Butler Yeats (1928)</span>
+                            <h2 class="text-2xl font-serif font-bold text-slate-900 dark:text-white mt-1">Sailing to Byzantium</h2>
+                        </div>
+                        <button onclick="speakText('yeats-poem')" class="text-slate-400 hover:text-brand-500 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Listen to Poem">
+                            <i class="fa-solid fa-volume-high text-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-brand-50/50 dark:bg-slate-900/30 text-slate-600 dark:text-slate-400 p-3 rounded-lg text-xs mb-4 flex items-start space-x-2 border border-brand-100/50 dark:border-slate-800">
+                        <i class="fa-solid fa-arrow-pointer text-brand-500 mt-0.5 animate-bounce"></i>
+                        <span><strong>Interactive Copy-to-Annotator:</strong> Select any text box on the right, then click any line of the poem to insert it as textual evidence.</span>
+                    </div>
+
+                    <div id="yeats-poem" class="font-serif italic text-[14.5px] space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed pr-2">
+                        <!-- Stanza I -->
+                        <div>
+                            <span class="block not-italic font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">I</span>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">That is no country for old men. The young</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">In one another's arms, birds in the trees,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">—Those dying generations—at their song,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">The salmon-falls, the mackerel-crowded seas,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Fish, flesh, or fowl, commend all summer long</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Whatever is begotten, born, and dies.</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Caught in that sensual music all neglect</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Monuments of unageing intellect.</p>
+                        </div>
+
+                        <!-- Stanza II -->
+                        <div>
+                            <span class="block not-italic font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">II</span>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">An aged man is but a paltry thing,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">A tattered coat upon a stick, unless</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Soul clap its hands and sing, and louder sing</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">For every tatter in its mortal dress,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Nor is there singing school but studying</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Monuments of its own magnificence;</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">And therefore I have sailed the seas and come</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">To the holy city of Byzantium.</p>
+                        </div>
+
+                        <!-- Stanza III -->
+                        <div>
+                            <span class="block not-italic font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">III</span>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">O sages standing in God's holy fire</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">As in the gold mosaic of a wall,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Come from the holy fire, perne in a gyre,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">And be the singing-masters of my soul.</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Consume my heart away; sick with desire</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">And fastened to a dying animal</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">It knows not what it is; and gather me</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Into the artifice of eternity.</p>
+                        </div>
+
+                        <!-- Stanza IV -->
+                        <div>
+                            <span class="block not-italic font-bold text-xs uppercase tracking-wider text-slate-400 mb-2">IV</span>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Once out of nature I shall never take</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">My bodily form from any natural thing,</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">But such a form as Grecian goldsmiths make</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Of hammered gold and gold enamelling</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">To keep a drowsy Emperor awake;</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Or set upon a golden bough to sing</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">To lords and ladies of Byzantium</p>
+                            <p onclick="selectPoemLine(this)" class="hover:bg-brand-50 dark:hover:bg-slate-750/70 p-1 rounded cursor-pointer transition border-l border-transparent hover:border-brand-500">Of what is past, or passing, or to come.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: INTERACTIVE CONTENT - 7 cols -->
+            <div class="lg:col-span-7 space-y-6 print-container">
+                
+                <!-- Print Only Header -->
+                <div class="hidden print:block mb-6">
+                    <h1 class="text-3xl font-bold">SetSail Writing Course: Lesson 3</h1>
+                    <h2 class="text-xl font-semibold text-slate-500">Poetry Study Companion & Thesis Workshop</h2>
+                </div>
+
+                <!-- TAB 1: TPCASTT NOTEBOOK -->
+                <div id="tab-tpcastt-content" class="space-y-6">
+                    <div class="bg-amber-500 text-white rounded-2xl p-5 shadow-sm no-print">
+                        <h3 class="font-bold text-base mb-1"><i class="fa-solid fa-border-all mr-2"></i>Sailing to Byzantium: TPCASTT Organizer</h3>
+                        <p class="text-xs text-amber-50 leading-relaxed">
+                            Analyze Yeats's transitions from the sensory natural world to Byzantium's "artifice of eternity".
+                        </p>
+                    </div>
+
+                    <!-- TPCASTT CATEGORIES -->
+                    <div class="space-y-5">
+                        <!-- T -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-slate-100 text-slate-700 dark:bg-slate-900 dark:text-slate-300 mb-2">T - Title Prediction</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">What does "Sailing to Byzantium" predict about the speaker's emotional state, destination, or purpose?</h4>
+                            <textarea id="tpcastt-title" oninput="saveInput('tpcastt-title')" focus class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="3" placeholder="Click to focus, then write your initial prediction..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-title')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-title" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> "Sailing" indicates a transformative, conscious journey or pilgrimage, while "Byzantium" serves as an ancient, highly stylized center of art, golden mosaics, and spiritual intellect. The title hints at a physical withdrawal from the worldly present toward an enduring intellectual sanctuary.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- P -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-brand-50 text-brand-700 dark:bg-slate-900 dark:text-brand-300 mb-2">P - Paraphrase</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Summarize each stanza's progression. How does the speaker travel in thought?</h4>
+                            <textarea id="tpcastt-paraphrase" oninput="saveInput('tpcastt-paraphrase')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="4" placeholder="Stanza 1 (Natural youth) -> Stanza 2 (Decay/Journey) -> Stanza 3 (Sages/Soul) -> Stanza 4 (Golden Bird)..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-para')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-para" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> 
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li><strong>Stanza I:</strong> Rejects his native country as a domain purely for youth and sensory biological reproduction where eternal monuments are ignored.</li>
+                                        <li><strong>Stanza II:</strong> Describes an aging man as a mere pathetic scarecrow ("tattered coat upon a stick") unless the soul learns to sing, prompting his journey to Byzantium.</li>
+                                        <li><strong>Stanza III:</strong> Prays to the holy sages standing in God's mosaic fire to consume his mortal desire and bodily decay, absorbing his soul into the artifice of eternity.</li>
+                                        <li><strong>Stanza IV:</strong> Vows that, once out of nature, he will discard organic biology to take the form of an immortal golden bird singing to the Byzantine elite of past, present, and future.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-amber-50 text-amber-700 dark:bg-slate-900 dark:text-slate-300 mb-2">C - Connotation</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Identify and analyze Yeats's core contrasts, symbols, and diction (e.g., "tattered coat", "dying animal", "sensual music").</h4>
+                            <textarea id="tpcastt-connotation" oninput="saveInput('tpcastt-connotation')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="4" placeholder="Analyze specific figurative choices, sensory contrasts, and high-value diction..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-con')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-con" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:bg-slate-400">
+                                    <strong>Teacher Key:</strong> 
+                                    <ul class="list-disc pl-4 space-y-1">
+                                        <li><strong>Metaphor:</strong> "A tattered coat upon a stick" reduces the physical body to an inanimate, decaying placeholder.</li>
+                                        <li><strong>Symbolism (Dying Animal):</strong> Representing the human body, indicating how the conscious spirit is trapped inside decaying flesh.</li>
+                                        <li><strong>Byzantium:</strong> The ultimate symbol of aesthetic perfection, where human life is transformed into timeless golden artifacts.</li>
+                                        <li><strong>Contrast:</strong> "Sensual music" (temporary biological generation) stands in opposition to "monuments of unageing intellect" (lasting artistic creations).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- A -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-amber-100 text-amber-800 dark:bg-slate-900 dark:text-slate-300 mb-2">A - Attitude (Tone)</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Describe the shifting tone. Where does it transition from bitter frustration to spiritual longing?</h4>
+                            <textarea id="tpcastt-attitude" oninput="saveInput('tpcastt-attitude')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="3" placeholder="Observe how the tone changes between stanzas..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-attitude')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-attitude" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> Stanza I is <strong>dismissive and bitter</strong> ("no country for old men"). Stanza II shifts into a <strong>weary, clinical resignation</strong> regarding the decaying body. Stanza III becomes a <strong>passionate prayer</strong> filled with spiritual supplication ("O sages... consume my heart"). Stanza IV concludes with a <strong>serene, prophetic confidence</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- S -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-yellow-100 text-yellow-800 dark:bg-slate-900 dark:text-slate-300 mb-2">S - Shift</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Pinpoint the structural or narrative shifts in the poem.</h4>
+                            <textarea id="tpcastt-shift" oninput="saveInput('tpcastt-shift')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="3" placeholder="Discuss shifts in tense, location, perspective, or sentence structure..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-shift')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-shift" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> A structural shift occurs between Stanza II and III. In Stanzas I-II, the speaker discusses his state from a distance (using "That country" and third-person pronouns). In Stanza III, the narrative transitions to a direct second-person address ("O sages...") as the speaker undergoes a spiritual transition, entering Byzantium.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- T Revisited -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-rose-50 text-rose-700 dark:bg-slate-900 dark:text-slate-300 mb-2">T - Title Revisited</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">How does the concept of "Byzantium" change after completing the poem?</h4>
+                            <textarea id="tpcastt-title-re" oninput="saveInput('tpcastt-title-re')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="3" placeholder="Re-evaluate 'Sailing' and 'Byzantium'..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-titlere')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-titlere" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> Byzantium represents more than a historical geographical target. It stands as an allegory for the transfiguration of decaying flesh into eternal art. Sailing is the intentional transition of the aging spirit away from temporary biology toward immutable, stylized creation.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theme -->
+                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                            <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-teal-50 text-teal-700 dark:bg-slate-900 dark:text-slate-300 mb-2">T - Theme</span>
+                            <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">What universal truth does the poem formulate about aging, art, and the soul?</h4>
+                            <textarea id="tpcastt-theme" oninput="saveInput('tpcastt-theme')" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="3" placeholder="Formulate the complete thematic lesson of the work..."></textarea>
+                            
+                            <div class="mt-2.5">
+                                <button onclick="toggleExemplar('ex-theme')" class="no-print text-[10px] text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-1">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Teacher Key</span>
+                                </button>
+                                <div id="ex-theme" class="hidden mt-2 p-3 bg-brand-50/50 dark:bg-slate-900/50 border-l-2 border-brand-500 rounded text-xs text-slate-600 dark:text-slate-400">
+                                    <strong>Teacher Key:</strong> While organic biological life is inherently fleeting and bound to physical decay, the human soul can transcend mortality by immortalizing itself through eternal artistic, intellectual, and spiritual monuments.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PRACTICE 1 (THESIS BUILDER) -->
+                <div id="tab-p1-content" class="hidden space-y-6">
+                    <div class="bg-gradient-to-r from-brand-500 to-brand-700 text-white rounded-2xl p-6 shadow-sm no-print">
+                        <h3 class="font-bold text-base mb-1"><i class="fa-solid fa-compass mr-2"></i>Lesson 3: Practice 1 Thesis Workshop</h3>
+                        <p class="text-xs text-brand-100 leading-relaxed">
+                            Formulate a strong, analytical thesis statement utilizing Yeats's literary elements to track the speaker's desire for spiritual permanence.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 & 3: Interactive Thesis Constructor -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700 ring-2 ring-brand-500/20">
+                        <h4 class="font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider mb-4"><i class="fa-solid fa-gears text-brand-500 mr-1.5"></i>Interactive Thesis Builder</h4>
+                        
+                        <div class="space-y-4 text-xs">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-bold text-brand-700 dark:text-brand-300 uppercase text-[10px] mb-1">Literary Elements / Techniques:</label>
+                                    <input type="text" id="th-tech" oninput="updateThesis()" class="w-full p-2.5 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-900 outline-none" placeholder="stark sensory contrasts, biological metaphors, and golden symbolism">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-brand-700 dark:text-brand-300 uppercase text-[10px] mb-1">Speaker's Desire / Escape Goal:</label>
+                                    <input type="text" id="th-desire" oninput="updateThesis()" class="w-full p-2.5 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-900 outline-none" placeholder="escape the decay of his biological body">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-brand-700 dark:text-brand-300 uppercase text-[10px] mb-1">Ultimate Thematic Suggestion:</label>
+                                <input type="text" id="th-theme" oninput="updateThesis()" class="w-full p-2.5 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-900 outline-none" placeholder="artistic permanence offers the only true refuge from mortal transience">
+                            </div>
+
+                            <!-- Live Thesis Display -->
+                            <div class="p-4 bg-brand-50 dark:bg-slate-900 border border-brand-200 dark:border-slate-700 rounded-lg relative">
+                                <div class="absolute right-2 top-2">
+                                    <button onclick="copyToClipboard('thesis-output')" class="no-print p-1.5 text-xs text-brand-600 hover:text-brand-800 dark:text-brand-300 transition" title="Copy to Clipboard">
+                                        <i class="fa-solid fa-copy"></i>
+                                    </button>
+                                </div>
+                                <span class="block text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest mb-1.5">Compiled Thesis Statement:</span>
+                                <div id="thesis-output" class="font-serif italic text-sm text-slate-800 dark:text-slate-200 leading-relaxed pr-6">
+                                    In W. B. Yeats's "Sailing to Byzantium," the poet uses <span class="border-b-2 border-brand-500 font-bold px-1">[literary elements/techniques]</span> to reveal the speaker's desire to <span class="border-b-2 border-brand-500 font-bold px-1">[desire for transformation]</span>, ultimately suggesting that <span class="border-b-2 border-brand-500 font-bold px-1">[deeper theme]</span>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Thesis Checklist -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                        <h4 class="font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider mb-4"><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>Thesis Checklist</h4>
+                        <div class="space-y-3 text-xs">
+                            <label class="flex items-start space-x-2.5 cursor-pointer">
+                                <input type="checkbox" id="chk1" onchange="saveCheckState('chk1')" class="mt-0.5 rounded text-brand-500 focus:ring-brand-500">
+                                <span class="text-slate-600 dark:text-slate-350">I identify the author (W. B. Yeats) and the poem ("Sailing to Byzantium").</span>
+                            </label>
+                            <label class="flex items-start space-x-2.5 cursor-pointer">
+                                <input type="checkbox" id="chk2" onchange="saveCheckState('chk2')" class="mt-0.5 rounded text-brand-500 focus:ring-brand-500">
+                                <span class="text-slate-600 dark:text-slate-350">I outline 2-3 explicit literary techniques (e.g., imagery, contrasts, structural shifts).</span>
+                            </label>
+                            <label class="flex items-start space-x-2.5 cursor-pointer">
+                                <input type="checkbox" id="chk3" onchange="saveCheckState('chk3')" class="mt-0.5 rounded text-brand-500 focus:ring-brand-500">
+                                <span class="text-slate-600 dark:text-slate-350">I make an arguable, analytical claim about the speaker's attitude toward aging, mortality, or transformation.</span>
+                            </label>
+                            <label class="flex items-start space-x-2.5 cursor-pointer">
+                                <input type="checkbox" id="chk4" onchange="saveCheckState('chk4')" class="mt-0.5 rounded text-brand-500 focus:ring-brand-500">
+                                <span class="text-slate-600 dark:text-slate-350">I address complexity, acknowledging the tension between the physical natural world and the desire for spiritual permanence.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PRACTICE 2 (PARAGRAPH WORKSHOP) -->
+                <div id="tab-p2-content" class="hidden space-y-6">
+                    <div class="bg-gradient-to-r from-brand-600 to-brand-700 text-white rounded-2xl p-5 shadow-sm no-print">
+                        <h3 class="font-bold text-base mb-1"><i class="fa-solid fa-pen-nib mr-2"></i>Practice 2: Analytical Paragraph Workshop</h3>
+                        <p class="text-xs text-brand-100 leading-relaxed">
+                            Construct a body paragraph following the structured commentary pattern: <strong>Claim &rarr; Evidence &rarr; Commentary &rarr; Thesis Connection</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Step 1: Claim -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                        <span class="inline-block text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-slate-900 dark:text-slate-300 mb-2">Step 1: Your Claim</span>
+                        <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Write a topic sentence presenting an argument about Yeats's attitude toward biological decay.</h4>
+                        <textarea id="para-claim" oninput="saveInput('para-claim'); compileParagraph()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="2" placeholder="e.g., Yeats utilizes grotesque natural imagery to establish the decay of the physical body as an inescapable biological tragedy..."></textarea>
+                    </div>
+
+                    <!-- Step 2: Evidence -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                        <span class="inline-block text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-slate-900 dark:text-slate-300 mb-2">Step 2: Evidence</span>
+                        <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Choose one short, high-value quotation from the poem. (You can click lines on the left poem reader!)</h4>
+                        <textarea id="para-evidence" oninput="saveInput('para-evidence'); compileParagraph()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="2" placeholder='e.g., "An aged man is but a paltry thing, / A tattered coat upon a stick..."'></textarea>
+                    </div>
+
+                    <!-- Step 3: Commentary -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                        <span class="inline-block text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-slate-900 dark:text-slate-300 mb-2">Step 3: Commentary</span>
+                        <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Explain in 2-4 sentences HOW this quote's imagery, diction, or technique conveys Yeats's desire for transformation.</h4>
+                        <textarea id="para-commentary" oninput="saveInput('para-commentary'); compileParagraph()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="4" placeholder="Explain the mechanics of the metaphor, the tone of despair, and the resulting desire to transition toward Byzantine eternity..."></textarea>
+                    </div>
+
+                    <!-- Step 4: Connection -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+                        <span class="inline-block text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700 dark:bg-slate-900 dark:text-slate-300 mb-2">Step 4: Connection</span>
+                        <h4 class="text-xs font-bold text-slate-800 dark:text-white mb-2">Synthesize this analysis back to your overall thesis statement.</h4>
+                        <textarea id="para-connection" oninput="saveInput('para-connection'); compileParagraph()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs outline-none focus:ring-2 focus:ring-brand-500 dark:bg-slate-900 dark:border-slate-700" rows="2" placeholder="e.g., Consequently, this structural focus establishes artistic transfiguration not as a luxury, but as an essential spiritual refuge..."></textarea>
+                    </div>
+
+                    <!-- Step 5: Compiled Paragraph Output -->
+                    <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-lg dark:bg-slate-800 dark:border-slate-700 ring-2 ring-brand-500/30">
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">
+                            <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest flex items-center space-x-1.5">
+                                <i class="fa-solid fa-rectangle-list"></i>
+                                <span>Step 5: Your Completed Analytical Paragraph</span>
+                            </span>
+                            <button onclick="copyToClipboard('final-compiled-paragraph')" class="no-print text-xs text-brand-500 hover:text-brand-700 font-semibold" title="Copy paragraph text">
+                                <i class="fa-solid fa-copy"></i> Copy Paragraph
+                            </button>
+                        </div>
+                        <div id="final-compiled-paragraph" class="font-serif text-sm leading-relaxed text-slate-800 dark:text-slate-200 italic p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                            Construct your paragraph sections above to see your compiled output.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (No-Print) -->
+    <footer class="no-print bg-white border-t border-slate-200 py-6 mt-12 dark:bg-slate-800 dark:border-slate-700 text-center text-xs text-slate-400">
+        <p>&copy; 2026 SetSail Academic Publishing Platform. Fully Interactive Student Practice Companion.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State variables
+        let currentTab = 'tpcastt';
+        let activeInputId = 'tpcastt-title'; // Tracks which textarea is currently focused for line evidence injection
+
+        const textInputs = [
+            'tpcastt-title', 'tpcastt-paraphrase', 'tpcastt-connotation', 'tpcastt-attitude',
+            'tpcastt-shift', 'tpcastt-title-re', 'tpcastt-theme',
+            'th-tech', 'th-desire', 'th-theme',
+            'para-claim', 'para-evidence', 'para-commentary', 'para-connection'
+        ];
+
+        // Focus tracker to assist poem line insertion
+        document.addEventListener('focusin', function(e) {
+            if (e.target && e.target.tagName === 'TEXTAREA') {
+                activeInputId = e.target.id;
+            }
+        });
+
+        // Click line of poem to append into active input field
+        function selectPoemLine(element) {
+            const text = element.innerText.trim();
+            const targetInput = document.getElementById(activeInputId);
+            if (targetInput) {
+                const separator = targetInput.value ? ' ' : '';
+                targetInput.value += `${separator}"${text}"`;
+                targetInput.dispatchEvent(new Event('input', { bubbles: true })); // Trigger local storage save
+                showSaveIndicator();
+            }
+        }
+
+        // Switch workspace tabs
+        function switchTab(tabId) {
+            currentTab = tabId;
+            const tabs = ['tpcastt', 'p1', 'p2'];
+            
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}-btn`);
+                const content = document.getElementById(`tab-${t}-content`);
+                
+                if (t === tabId) {
+                    btn.className = "flex items-center space-x-2 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-white text-brand-500 shadow-sm dark:bg-slate-700 dark:text-white";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "flex items-center space-x-2 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold transition text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // Toggle Dark Mode
+        function toggleDarkMode() {
+            const doc = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (doc.classList.contains('dark')) {
+                doc.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                doc.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Save generic input elements
+        function saveInput(id) {
+            const val = document.getElementById(id).value;
+            localStorage.setItem('setsail_lesson3_' + id, val);
+            showSaveIndicator();
+        }
+
+        // Save checkboxes state
+        function saveCheckState(id) {
+            const checked = document.getElementById(id).checked;
+            localStorage.setItem('setsail_lesson3_' + id, checked);
+            showSaveIndicator();
+        }
+
+        // Dynamic save toast indicator
+        let saveTimeout;
+        function showSaveIndicator() {
+            const toast = document.getElementById('save-indicator');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2000);
+        }
+
+        // Toggle collapsible exemplars
+        function toggleExemplar(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Voice Read Aloud (TTS)
+        function speakText(containerId) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const text = document.getElementById(containerId).innerText;
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.85; // Poetic deliberate cadence
+                utterance.pitch = 1.05;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Voice synthesis features are not supported in this browser.");
+            }
+        }
+
+        // Update Practice 1 Thesis Output
+        function updateThesis() {
+            const tech = document.getElementById('th-tech').value || "[literary elements/techniques]";
+            const desire = document.getElementById('th-desire').value || "[desire for transformation]";
+            const theme = document.getElementById('th-theme').value || "[deeper theme]";
+
+            const output = `In W. B. Yeats's "Sailing to Byzantium," the poet uses <span class="border-b-2 border-brand-500 text-brand-600 dark:text-brand-300 font-bold px-1">${tech}</span> to reveal the speaker's desire to <span class="border-b-2 border-brand-500 text-brand-600 dark:text-brand-300 font-bold px-1">${desire}</span>, ultimately suggesting that <span class="border-b-2 border-brand-500 text-brand-600 dark:text-brand-300 font-bold px-1">${theme}</span>.`;
+            document.getElementById('thesis-output').innerHTML = output;
+        }
+
+        // Practice 2 Dynamic Paragraph Compiler
+        function compileParagraph() {
+            const claim = document.getElementById('para-claim').value || "";
+            const evidence = document.getElementById('para-evidence').value || "";
+            const commentary = document.getElementById('para-commentary').value || "";
+            const connection = document.getElementById('para-connection').value || "";
+
+            const target = document.getElementById('final-compiled-paragraph');
+            if (!claim && !evidence && !commentary && !connection) {
+                target.innerText = "Construct your paragraph sections above to see your compiled output.";
+                return;
+            }
+
+            // Clean spacing compilers
+            let result = "";
+            if (claim) result += claim.trim() + " ";
+            if (evidence) result += "Yeats writes: " + evidence.trim() + " ";
+            if (commentary) result += commentary.trim() + " ";
+            if (connection) result += connection.trim();
+
+            target.innerText = result.trim();
+        }
+
+        // Clipboard helper matching security guidelines
+        function copyToClipboard(id) {
+            const container = document.getElementById(id);
+            const text = container.innerText;
+            
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const toastMsg = document.createElement("span");
+            toastMsg.innerText = " (Copied to Clipboard!)";
+            toastMsg.className = "text-emerald-500 font-bold text-xs ml-2";
+            container.parentNode.appendChild(toastMsg);
+            setTimeout(() => toastMsg.remove(), 2000);
+        }
+
+        // On Page Load
+        window.onload = function() {
+            // Dark mode loading
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+            }
+
+            // Restore inputs
+            textInputs.forEach(id => {
+                const val = localStorage.getItem('setsail_lesson3_' + id);
+                if (val) {
+                    const el = document.getElementById(id);
+                    if (el) el.value = val;
+                }
+            });
+
+            // Restore checkboxes
+            ['chk1', 'chk2', 'chk3', 'chk4'].forEach(id => {
+                const checked = localStorage.getItem('setsail_lesson3_' + id) === 'true';
+                const el = document.getElementById(id);
+                if (el) el.checked = checked;
+            });
+
+            updateThesis();
+            compileParagraph();
+        };
+
+        // Reset response storage
+        function resetData() {
+            if (confirm("Are you sure you want to clear all your saved Lesson 3 responses?")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
